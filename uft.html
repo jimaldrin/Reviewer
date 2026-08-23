@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#101114" />
     <title>Reviewr | UFT</title>
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("reviewr-theme") || "dark";
+    </script>
   </head>
   <body data-subject="uft">
     <main class="study-shell">

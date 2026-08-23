@@ -12,6 +12,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("reviewr-theme") || "dark";
+    </script>
   </head>
   <body>
     <main class="home-shell">
