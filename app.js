@@ -727,6 +727,31 @@ function updateThemeColor(theme) {
     theme === "light" ? "#f5f3ed" : "#101114";
 }
 
+function setupBackToTop() {
+  const button = document.createElement("button");
+  button.className = "back-to-top";
+  button.type = "button";
+  button.textContent = "↑";
+  button.setAttribute("aria-label", "Back to top");
+  button.title = "Back to top";
+
+  const updateVisibility = () => {
+    button.classList.toggle("is-visible", window.scrollY > 500);
+  };
+
+  button.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  });
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+  document.body.append(button);
+}
+
 function renderStudyPage() {
   const subjectKey = document.body.dataset.subject;
   const subject = subjectData[subjectKey];
@@ -762,4 +787,5 @@ function renderStudyPage() {
 }
 
 setupThemeToggle();
+setupBackToTop();
 if (document.body.dataset.subject) renderStudyPage();
